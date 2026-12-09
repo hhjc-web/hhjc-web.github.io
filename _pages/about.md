@@ -24,11 +24,13 @@ latest_posts:
 
 I am a Ph.D. student in the [Department of Mathematics](https://www.math.cuhk.edu.hk/) at [The Chinese University of Hong Kong](https://www.cuhk.edu.hk/), expected to graduate in 2027. My research lies at the intersection of **numerical analysis** and **machine learning**, with a focus on developing deep learning methods for solving partial differential equations, inverse problems, and scientific computing.
 
-**Research Interests:**
-- Numerical PDE
-- Machine Learning for Scientific Computing
-- Inverse Problems
-- Scientific Computing
+<div class="label-mono">Research Interests</div>
+<ul class="chip-list">
+  <li>Numerical PDE</li>
+  <li>Machine Learning for Scientific Computing</li>
+  <li>Inverse Problems</li>
+  <li>Scientific Computing</li>
+</ul>
 
 **Address:** Room 222A, Lady Shaw Building, The Chinese University of Hong Kong, Shatin, New Territories, Hong Kong
 
