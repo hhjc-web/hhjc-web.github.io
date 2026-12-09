@@ -128,11 +128,6 @@
         font-weight: 700 !important;
         letter-spacing: 0.01em;
       }
-      .navbar .navbar-brand.title::before {
-        content: "~/";
-        color: #22d3ee;
-        margin-right: 0.15em;
-      }
       .navbar .navbar-brand,
       .navbar .navbar-brand span,
       .navbar .navbar-brand .font-weight-bold,
@@ -594,6 +589,288 @@
         background-clip: padding-box;
       }
 
+      /* ================= Inner pages: header banner (matches home hero) ================= */
+      .post > .post-header {
+        position: relative;
+        overflow: hidden;
+        margin: 0.5rem 0 2.2rem;
+        padding: 2.6rem 1.8rem 1.5rem;
+        border-radius: 16px;
+        border: 1px solid var(--tech-card-border);
+        background:
+          radial-gradient(520px 180px at 0% 0%, rgba(124, 58, 237, 0.16), transparent 70%),
+          radial-gradient(460px 180px at 100% 100%, rgba(6, 182, 212, 0.14), transparent 70%),
+          var(--tech-card-bg);
+        box-shadow: var(--tech-glow);
+      }
+      .post > .post-header::before {
+        content: "";
+        position: absolute;
+        top: 1rem;
+        left: 1.8rem;
+        width: 46px;
+        height: 11px;
+        background:
+          radial-gradient(circle at 5.5px 5.5px, #ff5f57 5.5px, transparent 6px),
+          radial-gradient(circle at 22.5px 5.5px, #febc2e 5.5px, transparent 6px),
+          radial-gradient(circle at 39.5px 5.5px, #28c840 5.5px, transparent 6px);
+      }
+      .post > .post-header::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(124, 58, 237, 0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(124, 58, 237, 0.07) 1px, transparent 1px);
+        background-size: 22px 22px;
+        -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
+        mask-image: linear-gradient(180deg, #000 0%, transparent 90%);
+      }
+      .post > .post-header > * {
+        position: relative;
+        z-index: 1;
+      }
+      .post > .post-header .post-title {
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+        font-weight: 800 !important;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.3rem;
+        background: var(--tech-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent !important;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+      }
+      .post > .post-header .post-description,
+      .post > .post-header .post-meta {
+        font-family: var(--tech-mono);
+        font-size: 0.9rem;
+        color: var(--global-text-color);
+        margin: 0.2rem 0 0;
+      }
+      .post > .post-header .post-description::before {
+        content: "> ";
+        color: var(--tech-cyan);
+        font-weight: 700;
+      }
+      .post > .post-header .post-description:empty {
+        display: none;
+      }
+
+      /* ================= Inner pages: content headings ================= */
+      .post article > h2,
+      .post article > h3 {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-family: var(--tech-mono);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--global-theme-color);
+        margin: 2.4rem 0 1.2rem;
+      }
+      .post article > h3 {
+        font-size: 0.92rem;
+      }
+      .post article > h2::before,
+      .post article > h3::before {
+        content: "//";
+        color: var(--tech-cyan);
+        letter-spacing: 0;
+      }
+      .post article > h2::after,
+      .post article > h3::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(124, 58, 237, 0.5), transparent);
+      }
+      .post article > h2:first-child {
+        margin-top: 0.5rem;
+      }
+
+      /* ================= Inner pages: lists as a timeline ================= */
+      .post article > ul {
+        position: relative;
+        list-style: none;
+        padding-left: 1.6rem;
+        margin: 0 0 1.6rem;
+      }
+      .post article > ul::before {
+        content: "";
+        position: absolute;
+        left: 0.45rem;
+        top: 0.6rem;
+        bottom: 0.6rem;
+        width: 2px;
+        border-radius: 2px;
+        background: linear-gradient(180deg, var(--tech-violet), var(--tech-cyan));
+        opacity: 0.55;
+      }
+      .post article > ul > li {
+        position: relative;
+        margin: 0 0 0.75rem;
+        padding: 0.8rem 1rem;
+        border-radius: 12px;
+        border: 1px solid var(--tech-card-border);
+        background: var(--tech-card-bg);
+        transition:
+          border-color 0.18s ease,
+          box-shadow 0.18s ease,
+          transform 0.18s ease;
+      }
+      .post article > ul > li::before {
+        content: "";
+        position: absolute;
+        left: -1.5rem;
+        top: 1.15rem;
+        width: 10px;
+        height: 10px;
+        transform: rotate(45deg);
+        background: var(--tech-grad);
+        box-shadow: 0 0 10px rgba(124, 58, 237, 0.6);
+      }
+      .post article > ul > li:hover {
+        border-color: rgba(124, 58, 237, 0.35);
+        box-shadow: var(--tech-glow);
+        transform: translateX(3px);
+      }
+      .post article > ul > li > p {
+        margin: 0;
+      }
+      .post article > ul > li strong {
+        color: var(--global-theme-color);
+      }
+
+      /* ================= Inner pages: tables ================= */
+      .post article > table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: hidden;
+        margin: 1rem 0 2rem;
+        border-radius: 14px;
+        border: 1px solid var(--tech-card-border);
+        background: var(--tech-card-bg);
+        box-shadow: var(--tech-glow);
+      }
+      .post article > table thead th {
+        font-family: var(--tech-mono);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #ffffff;
+        background: linear-gradient(100deg, #6d28d9 0%, #4f46e5 55%, #0891b2 100%);
+        border: none;
+        padding: 0.75rem 1rem;
+      }
+      .post article > table td {
+        padding: 0.7rem 1rem;
+        border: none;
+        border-top: 1px solid var(--tech-card-border);
+      }
+      .post article > table td:last-child {
+        font-family: var(--tech-mono);
+        font-size: 0.85rem;
+        color: var(--global-text-color-light);
+      }
+      .post article > table tbody tr {
+        transition: background-color 0.15s ease;
+      }
+      .post article > table tbody tr:hover {
+        background: rgba(124, 58, 237, 0.07);
+      }
+
+      /* ================= News page ================= */
+      .post article > .news {
+        padding: 1.2rem 1.4rem 0.4rem;
+        border-radius: 16px;
+        border: 1px solid var(--tech-card-border);
+        background: var(--tech-card-bg);
+        box-shadow: var(--tech-glow);
+      }
+
+      /* ================= Bibliography search box ================= */
+      #bibsearch,
+      input.search.bibsearch-form-input {
+        font-family: var(--tech-mono);
+        font-size: 0.9rem;
+        border-radius: 10px;
+        border: 1px solid var(--tech-card-border);
+        background: var(--tech-card-bg);
+        color: var(--global-text-color);
+        transition:
+          border-color 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      #bibsearch:focus,
+      input.search.bibsearch-form-input:focus {
+        outline: none;
+        border-color: var(--global-theme-color);
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+      }
+
+      /* ================= CV download card ================= */
+      .cv-card {
+        display: flex;
+        align-items: center;
+        gap: 1.4rem;
+        max-width: 520px;
+        margin: 2.5rem auto;
+        padding: 1.6rem 1.8rem;
+        border-radius: 16px;
+        border: 1px solid var(--tech-card-border);
+        background: var(--tech-card-bg);
+        box-shadow: var(--tech-glow);
+        color: var(--global-text-color) !important;
+        text-decoration: none !important;
+        transition:
+          transform 0.18s ease,
+          border-color 0.18s ease;
+      }
+      .cv-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(124, 58, 237, 0.4);
+      }
+      .cv-card i {
+        font-size: 3.2rem;
+        background: var(--tech-grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .cv-card .cv-title {
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin: 0;
+      }
+      .cv-card .cv-sub {
+        font-family: var(--tech-mono);
+        font-size: 0.82rem;
+        color: var(--global-text-color-light);
+        margin: 0.2rem 0 0;
+      }
+      .cv-card .cv-sub::before {
+        content: "$ ";
+        color: var(--tech-cyan);
+      }
+
+      /* ================= Repository cards ================= */
+      .repositories .repo img {
+        border-radius: 12px;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+      .repositories .repo img:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--tech-glow);
+      }
+
       /* ================= Animations ================= */
       @keyframes tech-flow {
         to {
@@ -612,6 +889,8 @@
         }
         .publications .row:hover,
         .chip-list li:hover,
+        .post article > ul > li:hover,
+        .cv-card:hover,
         .social .contact-icons a:hover {
           transform: none;
         }

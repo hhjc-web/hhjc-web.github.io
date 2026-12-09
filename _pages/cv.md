@@ -7,9 +7,12 @@ nav_order: 5
 description: Download my Curriculum Vitae.
 ---
 
-<div style="text-align: center; margin-top: 60px;">
-  <a href="/assets/pdf/cv.pdf" target="_blank" style="text-decoration: none; color: inherit;">
-    <i class="fa-solid fa-file-pdf" style="font-size: 5rem;"></i>
-    <p style="margin-top: 15px; font-size: 1.1rem;">Download CV (PDF)</p>
-  </a>
+<div class="cv-wrap">
+<a class="cv-card" href="{{ '/assets/pdf/cv.pdf' | relative_url }}" target="_blank" rel="noopener">
+  <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+  <div>
+    <p class="cv-title">Download CV (PDF)</p>
+    <p class="cv-sub">open cv.pdf</p>
+  </div>
+</a>
 </div>
