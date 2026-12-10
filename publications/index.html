@@ -255,13 +255,20 @@
       }
 
       /* ================= Profile photo: glowing gradient frame ================= */
-      .profile img,
-      .profile figure {
-        max-width: 200px;
+      .profile {
+        width: 150px !important;
+        max-width: 150px !important;
       }
-      @media (min-width: 576px) {
+      .profile figure,
+      .profile img {
+        width: 100% !important;
+        max-width: 150px !important;
+        height: auto !important;
+      }
+      @media (max-width: 575.98px) {
         .profile {
-          width: auto;
+          float: none !important;
+          margin: 0 auto 1.4rem !important;
         }
       }
       .profile figure {
